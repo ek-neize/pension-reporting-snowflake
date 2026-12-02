@@ -7,4 +7,4 @@ with a governed metric layer shared by Power BI and a LangGraph assistant.
 
 ## Progress
 - [x] Lesson 1: Snowflake account setup (`sql/01_setup.sql`)
-- [ ] Lesson 2: Return methodology and hand-calculated answer key
+- [x] Lesson 2: Return methodology and hand-calculated answer key

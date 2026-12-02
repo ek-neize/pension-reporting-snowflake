@@ -1,0 +1,4 @@
+sleeve_code,sleeve_name,benchmark_index_code,policy_weight
+CE,Canadian Equities,SPTSX,0.25
+GE,Global Equities,MSCI_WXC,0.4
+FI,Fixed Income,FTSE_UNIV,0.35

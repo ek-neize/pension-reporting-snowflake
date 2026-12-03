@@ -12,3 +12,5 @@ models:
       +materialized: view    # light: just cleans RAW columns
     marts:
       +materialized: table   # stored results that reports read
+    controls:
+      +materialized: view    # always live: checks must see current data

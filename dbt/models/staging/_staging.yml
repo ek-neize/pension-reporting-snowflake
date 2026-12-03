@@ -16,8 +16,9 @@ models:
         data_tests:
           - not_null
           - relationships:
-              to: ref('stg_sleeves')
-              field: sleeve_code
+              arguments:
+                to: ref('stg_sleeves')
+                field: sleeve_code
       - name: market_value_cad
         data_tests: [not_null]
 
@@ -26,12 +27,14 @@ models:
       - name: sleeve_code
         data_tests:
           - relationships:
-              to: ref('stg_sleeves')
-              field: sleeve_code
+              arguments:
+                to: ref('stg_sleeves')
+                field: sleeve_code
       - name: flow_type
         data_tests:
           - accepted_values:
-              values: ['CONTRIBUTION', 'BENEFIT_PAYMENT']
+              arguments:
+                values: ['CONTRIBUTION', 'BENEFIT_PAYMENT']
 
   - name: stg_benchmark_returns
     columns:

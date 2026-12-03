@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: ctl_close_checks
+    description: >
+      Quarter-close checks: duplicates, completeness, roll-ups and the
+      market value roll-forward. GOVERNANCE.RUN_QUARTER_CLOSE publishes a
+      quarter only when every row for that quarter has status PASS.

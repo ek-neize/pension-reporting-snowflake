@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: mart_quarterly_performance
+    description: >
+      One row per quarter: fund time-weighted return, policy benchmark return
+      and active return in basis points. Methodology: docs/methodology.md.
+    columns:
+      - name: quarter_label
+        data_tests: [unique, not_null]
+      - name: fund_return
+        description: Chain-linked daily TWR, as a decimal (0.016765 = 1.6765%)
+        data_tests: [not_null]
+      - name: benchmark_return
+        description: Monthly-rebalanced policy benchmark, as a decimal
+        data_tests: [not_null]
+      - name: active_return_bps
+        description: (fund_return - benchmark_return) x 10,000

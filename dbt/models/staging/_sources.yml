@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: PENSION_DB
+    schema: RAW
+    tables:
+      - name: sleeves
+      - name: valuations
+      - name: cash_flows
+      - name: benchmark_returns

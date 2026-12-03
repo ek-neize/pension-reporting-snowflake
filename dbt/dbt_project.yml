@@ -1,0 +1,14 @@
+name: pension_reporting
+version: "1.0.0"
+config-version: 2
+profile: pension_reporting
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  pension_reporting:
+    staging:
+      +materialized: view    # light: just cleans RAW columns
+    marts:
+      +materialized: table   # stored results that reports read

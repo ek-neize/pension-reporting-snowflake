@@ -1,0 +1,193 @@
+{
+ "context": {
+  "snapshot_id": "SNP-Q3-2026-20261205-083403",
+  "quarter_label": "Q3 2026",
+  "reporting_date": "2026-09-30",
+  "published_at": "2026-12-05 08:34:03"
+ },
+ "quarters": [
+  {
+   "quarter_label": "Q3 2026",
+   "period_end_date": "2026-09-30",
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  }
+ ],
+ "performance": [
+  {
+   "quarter_label": "Q3 2026",
+   "period_end_date": "2026-09-30",
+   "fund_return_pct": 1.6765,
+   "benchmark_return_pct": 1.7447,
+   "active_return_bps": -6.8,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403",
+   "definition_set": "active_return_bps v1.0, allocation_effect_bps v1.0, asset_allocation v1.1, benchmark_return v1.0, interaction_effect_bps v1.0, market_value v1.0, quarterly_twr v1.0, selection_effect_bps v1.0"
+  }
+ ],
+ "attribution": [
+  {
+   "quarter_label": "Q3 2026",
+   "sleeve_code": "CE",
+   "sleeve_name": "Canadian Equities",
+   "allocation_bps": 0.22857274290754756,
+   "selection_bps": 7.519363709181682,
+   "interaction_bps": -0.15426426239751612,
+   "total_bps": 7.593672189691715,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  },
+  {
+   "quarter_label": "Q3 2026",
+   "sleeve_code": "FI",
+   "sleeve_name": "Fixed Income",
+   "allocation_bps": -3.358558748708913,
+   "selection_bps": -3.5152098446144415,
+   "interaction_bps": 0.17902423225671502,
+   "total_bps": -6.694744361066639,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  },
+  {
+   "quarter_label": "Q3 2026",
+   "sleeve_code": "GE",
+   "sleeve_name": "Global Equities",
+   "allocation_bps": -6.224047703822928,
+   "selection_bps": -0.23313380889881657,
+   "interaction_bps": -1.2638929421196283,
+   "total_bps": -7.721074454841372,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  }
+ ],
+ "allocation": [
+  {
+   "quarter_label": "Q3 2026",
+   "as_of_date": "2026-09-30",
+   "sleeve_code": "CE",
+   "sleeve_name": "Canadian Equities",
+   "market_value_cad": 25623675.0,
+   "actual_weight_pct": 24.71,
+   "policy_weight_pct": 25.0,
+   "active_weight_pct": -0.29,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  },
+  {
+   "quarter_label": "Q3 2026",
+   "as_of_date": "2026-09-30",
+   "sleeve_code": "FI",
+   "sleeve_name": "Fixed Income",
+   "market_value_cad": 32553769.2,
+   "actual_weight_pct": 31.4,
+   "policy_weight_pct": 35.0,
+   "active_weight_pct": -3.6,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  },
+  {
+   "quarter_label": "Q3 2026",
+   "as_of_date": "2026-09-30",
+   "sleeve_code": "GE",
+   "sleeve_name": "Global Equities",
+   "market_value_cad": 45502380.0,
+   "actual_weight_pct": 43.89,
+   "policy_weight_pct": 40.0,
+   "active_weight_pct": 3.89,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403"
+  }
+ ],
+ "status": [
+  {
+   "quarter_label": "Q3 2026",
+   "status": "PUBLISHED",
+   "checks_run": 8,
+   "checks_failed": 0,
+   "snapshot_id": "SNP-Q3-2026-20261205-083403",
+   "run_at": "2026-12-05 08:34:03"
+  }
+ ],
+ "definitions": [
+  {
+   "metric_id": "active_return_bps",
+   "metric_name": "Active return",
+   "version": "1.0",
+   "description": "Value added by active decisions relative to the policy benchmark.",
+   "calculation": "(quarterly_twr - benchmark_return) x 10,000, arithmetic difference",
+   "unit": "basis points",
+   "supported_rollups": "fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-07-01"
+  },
+  {
+   "metric_id": "allocation_effect_bps",
+   "metric_name": "Allocation effect",
+   "version": "1.0",
+   "description": "Active return from holding more or less of each sleeve than its policy weight.",
+   "calculation": "Monthly (w - W) x (b - B), Brinson-Fachler; linked across months with Carino factors",
+   "unit": "basis points",
+   "supported_rollups": "sleeve, fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-12-02"
+  },
+  {
+   "metric_id": "asset_allocation",
+   "metric_name": "Asset allocation",
+   "version": "1.1",
+   "description": "Each sleeve's share of total fund market value at quarter-end, compared with its policy weight.",
+   "calculation": "actual_weight = sleeve market value / fund market value; active_weight = actual_weight - policy_weight",
+   "unit": "percent",
+   "supported_rollups": "sleeve",
+   "owner_role": "Total Fund Management",
+   "effective_from": "2026-12-02"
+  },
+  {
+   "metric_id": "benchmark_return",
+   "metric_name": "Policy benchmark return",
+   "version": "1.0",
+   "description": "Return from passively holding the policy mix: 25% S&P/TSX, 40% MSCI World ex Canada (CAD), 35% FTSE Canada Universe Bond.",
+   "calculation": "Monthly = SUM(policy_weight x index monthly return), rebalanced monthly; quarter = product of (1 + monthly) - 1",
+   "unit": "percent",
+   "supported_rollups": "fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-07-01"
+  },
+  {
+   "metric_id": "interaction_effect_bps",
+   "metric_name": "Interaction effect",
+   "version": "1.0",
+   "description": "Active return from the overlap of allocation and selection decisions.",
+   "calculation": "Monthly (w - W) x (r - b), Brinson-Fachler; linked across months with Carino factors",
+   "unit": "basis points",
+   "supported_rollups": "sleeve, fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-12-02"
+  },
+  {
+   "metric_id": "market_value",
+   "metric_name": "Market value",
+   "version": "1.0",
+   "description": "What the fund's holdings are worth at the close of a business day, in CAD.",
+   "calculation": "SUM(market_value_cad) at end of day",
+   "unit": "CAD",
+   "supported_rollups": "sleeve, fund",
+   "owner_role": "Investment Operations",
+   "effective_from": "2026-07-01"
+  },
+  {
+   "metric_id": "quarterly_twr",
+   "metric_name": "Quarterly time-weighted return",
+   "version": "1.0",
+   "description": "Fund return for the quarter with the effect of cash-flow size and timing removed.",
+   "calculation": "Daily r = MV_end / (MV_start + cash_flow) - 1, cash flows at start of day; quarter = product of (1 + r) - 1",
+   "unit": "percent",
+   "supported_rollups": "fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-07-01"
+  },
+  {
+   "metric_id": "selection_effect_bps",
+   "metric_name": "Selection effect",
+   "version": "1.0",
+   "description": "Active return from each sleeve beating or trailing its own benchmark index.",
+   "calculation": "Monthly W x (r - b), Brinson-Fachler; linked across months with Carino factors",
+   "unit": "basis points",
+   "supported_rollups": "sleeve, fund",
+   "owner_role": "Performance Measurement",
+   "effective_from": "2026-12-02"
+  }
+ ]
+}

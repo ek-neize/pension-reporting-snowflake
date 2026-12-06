@@ -2,3 +2,8 @@
 dbt/target/
 dbt/logs/
 dbt/dbt_packages/
+assistant/.env
+__pycache__/
+.pytest_cache/
+*.p8
+.vscode/

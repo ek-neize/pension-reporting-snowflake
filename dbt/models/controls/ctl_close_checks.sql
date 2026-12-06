@@ -1,4 +1,4 @@
--- Control: one row per quarter per close check.
+-- Control: one row per quarter per close check (8 checks).
 -- Built as a VIEW so it always reads the latest data: a stale table could
 -- report PASS on data that has since gone wrong.
 -- The publish procedure (sql/03_governance.sql) reads this view and only
@@ -121,6 +121,17 @@ rollforward as (
     ) c on c.quarter_start = f.quarter_start
 ),
 
+-- 8. Attribution effects must add up to the active return
+attribution as (
+    select q.quarter_label, q.active_return_bps - coalesce(a.effects_bps, 0) as gap_bps
+    from {{ ref('mart_quarterly_performance') }} q
+    left join (
+        select quarter_label, sum(total_bps) as effects_bps
+        from {{ ref('mart_attribution') }}
+        group by quarter_label
+    ) a on a.quarter_label = q.quarter_label
+),
+
 results as (
     select q.quarter_label, 'NO_DUPLICATE_VALUATIONS' as check_name, 'Duplicates' as check_category,
            coalesce(d.n, 0) as observed_value, '0 duplicate sleeve-days' as threshold,
@@ -156,6 +167,12 @@ results as (
     select q.quarter_label, 'MV_ROLLFORWARD_RECONCILES', 'Reconciliation',
            r.difference_cad, 'difference within $0.01', abs(r.difference_cad) <= 0.01
     from q left join rollforward r on r.quarter_start = q.quarter_start
+
+    union all
+    select q.quarter_label, 'ATTRIBUTION_RECONCILES', 'Reconciliation',
+           a.gap_bps, 'effects within 0.01 bps of active return',
+           coalesce(abs(a.gap_bps) <= 0.01, false)
+    from q left join attribution a on a.quarter_label = q.quarter_label
 )
 
 select

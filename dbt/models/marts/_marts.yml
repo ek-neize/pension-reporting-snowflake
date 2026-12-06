@@ -16,3 +16,20 @@ models:
         data_tests: [not_null]
       - name: active_return_bps
         description: (fund_return - benchmark_return) x 10,000
+
+  - name: mart_attribution
+    description: >
+      Brinson-Fachler attribution by sleeve for each quarter: allocation,
+      selection and interaction effects in basis points, monthly effects
+      linked with the Carino method so they sum exactly to active return.
+    columns:
+      - name: sleeve_code
+        data_tests: [not_null]
+      - name: total_bps
+        data_tests: [not_null]
+
+  - name: mart_asset_allocation
+    description: Quarter-end market value and weight by sleeve, against policy weight.
+    columns:
+      - name: actual_weight
+        data_tests: [not_null]

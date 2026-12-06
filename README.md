@@ -1,5 +1,7 @@
 # Total Fund Reporting & AI Analyst
 
+![Executive page](powerbi/executive_page.png)
+
 Quarterly investment reporting for a simulated Canadian pension fund,
 with a governed metric layer shared by Power BI and a LangGraph assistant.
 

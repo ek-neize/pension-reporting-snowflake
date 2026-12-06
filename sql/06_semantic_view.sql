@@ -103,8 +103,8 @@ CREATE OR REPLACE SEMANTIC VIEW SV_TOTAL_FUND
 -- ---------------------------------------------------------------------
 -- 3. LOOK AT WHAT YOU DEFINED
 -- ---------------------------------------------------------------------
-SHOW SEMANTIC METRICS    IN SEMANTIC VIEW SV_TOTAL_FUND;
-SHOW SEMANTIC DIMENSIONS IN SEMANTIC VIEW SV_TOTAL_FUND;
+SHOW SEMANTIC METRICS    IN SV_TOTAL_FUND;
+SHOW SEMANTIC DIMENSIONS IN SV_TOTAL_FUND;
 
 -- ---------------------------------------------------------------------
 -- 4. QUERY IT: you name metrics and dimensions; Snowflake writes the joins
